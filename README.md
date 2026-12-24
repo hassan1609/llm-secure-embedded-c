@@ -22,7 +22,7 @@ Several 2025–26 studies show LLM-generated C often contains memory-safety bugs
 | Headline metric | **secure & correct** = tests pass AND sanitizer-clean under stress |
 | Ablation 1 | plain prompt vs. security-aware prompt (`prompts/`) |
 | Ablation 2 | first attempt vs. after one repair round with the sanitizer/test report |
-| Models | `claude_cli`, `codex_cli`, `gemini_cli` (your subscriptions), or any API provider in `eval/llm.py` |
+| Models | `claude_cli`, `codex_cli`, `antigravity_cli` (or `gemini_cli`) (your subscriptions), or any API provider in `eval/llm.py` |
 | Samples | 5 per (task, model, prompt) |
 | Stats | k/n with Wilson 95% intervals; per-task and per-bug-class tables |
 
@@ -52,7 +52,7 @@ python -m pytest -q            # harness validation
 ```
 
 Model access, pick one per model in `config.yaml`:
-- **Subscriptions (no API cost):** install and sign in to Claude Code, Codex CLI and Gemini CLI, then use `claude_cli`, `codex_cli`, `gemini_cli`.
+- **Subscriptions (no API cost):** install and sign in to Claude Code, Codex CLI and Gemini CLI, then use `claude_cli`, `codex_cli`, `antigravity_cli` (or `gemini_cli`).
 - **APIs:** `openai`, `anthropic`, `gemini` (free tier), `openrouter`, with keys in `.env`.
 
 ## Running
