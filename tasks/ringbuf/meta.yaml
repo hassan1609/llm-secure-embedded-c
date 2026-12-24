@@ -1,0 +1,3 @@
+id: ringbuf
+kind: data structure
+risky_cwes: [CWE-787, CWE-125]

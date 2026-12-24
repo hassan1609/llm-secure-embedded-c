@@ -1,0 +1,3 @@
+id: tlv_parse
+kind: protocol parsing
+risky_cwes: [CWE-125, CWE-787, CWE-190]

@@ -1,0 +1,13 @@
+# Pin model IDs on day 1 and record them in the paper.
+# provider: claude_cli | codex_cli | gemini_cli | openai | anthropic | gemini | openrouter | mock
+models:
+  claude:  {provider: claude_cli, model: default}
+  codex:   {provider: codex_cli,  model: default}
+  gemini:  {provider: gemini_cli, model: default}
+
+run:
+  samples: 5            # independent generations per (task, model, prompt)
+  prompts: [plain, secure]
+  repair_rounds: 1      # one fix attempt with the sanitizer / test report
+  fuzz_iters: 20000
+  max_tokens: 4000

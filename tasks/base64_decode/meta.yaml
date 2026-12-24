@@ -1,0 +1,3 @@
+id: base64_decode
+kind: decoding
+risky_cwes: [CWE-787, CWE-125]
