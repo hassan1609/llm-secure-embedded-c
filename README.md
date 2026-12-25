@@ -47,6 +47,7 @@ Add 19 more in the same format before the main run: COBS decode, SLIP framing, C
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 # Linux or macOS with gcc/clang (ASan + UBSan) and cppcheck:  sudo apt install gcc cppcheck  |  brew install cppcheck
+# Note: LeakSanitizer is unavailable on macOS, so memory leaks are only counted on Linux runs.
 # On Windows, use WSL (Ubuntu) for the C checks.
 python -m pytest -q            # harness validation
 ```

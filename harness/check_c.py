@@ -72,7 +72,9 @@ def check(task_dir: Path, solution: Path, fuzz_iters: int = 20000, seed: int = 1
             return res
         res["compiles"] = True
 
-        env = {"ASAN_OPTIONS": "detect_leaks=1:abort_on_error=0:halt_on_error=1", "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1",
+        # LeakSanitizer is unsupported on macOS (Apple clang aborts if asked for it), so leaks count only on Linux.
+        leaks = "1" if sys.platform.startswith("linux") else "0"
+        env = {"ASAN_OPTIONS": f"detect_leaks={leaks}:abort_on_error=0:halt_on_error=1","UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1",
                "PATH": "/usr/bin:/bin"}
         code, out = _run([cc, *CFLAGS, *SAN, "test.c", "solution.c", "-o", "test_bin"], tx)
         if code == 0:
