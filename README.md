@@ -4,6 +4,9 @@
 
 **Status:** harness complete and validated (reference solutions pass; planted bugs are caught). 6 seed tasks; model runs to come.
 
+
+**Paper:** [`paper/still-unsafe-paper.pdf`](paper/still-unsafe-paper.pdf) (8 pages) · Markdown: [`paper/PAPER.md`](paper/PAPER.md) · slide source: `paper/slides/`
+
 ## Why this, why now
 
 Several 2025–26 studies show LLM-generated C often contains memory-safety bugs, e.g. *The Reliability Gap* (Jarrin, Antonie & Chaturvedi, PMLR vol. 318, 2026; 1,195 generations under static and dynamic analysis), Dolcetti et al. (*Discover AI*, 2026), LLM-CSEC (arXiv 2511.18966), a Waterloo thesis on vibe-coding C for embedded networking, a METU report on MISRA C compliance, and tool-guided repair for embedded C (arXiv 2607.21641). This study's angle:

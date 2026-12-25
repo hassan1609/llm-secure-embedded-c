@@ -1,0 +1,14 @@
+<section id="threats" class="roomy">
+<p class="eyebrow">Limits</p>
+<h2>Five reasons to hold the result loosely</h2>
+<table>
+<tr><th style="width:420px">Threat</th><th>What it means here</th></tr>
+<tr><td><b>Small tasks</b></td><td>Six functions of under 100 lines; the ceiling belongs to the tasks as much as the models</td></tr>
+<tr><td><b>Training exposure</b></td><td>Parsers like these are common in public code; round 2 adds a private, unpublished API</td></tr>
+<tr><td><b>Agent wrappers</b></td><td>Vendor CLIs add their own instructions, so results may shift with tool versions</td></tr>
+<tr><td><b>Oracle limits</b></td><td>Sanitizers see only the paths inputs reach; coverage was not measured</td></tr>
+<tr><td><b>Two models</b></td><td>No Claude model yet; one generation per sample at default temperature</td></tr>
+</table>
+<p class="footer"><span>Full discussion in the paper, section 5</span><span>9</span></p>
+<aside>Each of these is fixable, and round 2 is designed around them: harder tasks, a private API, coverage-guided fuzzing, a third model and repeats.</aside>
+</section>

@@ -1,0 +1,16 @@
+<section id="table" class="roomy">
+<p class="eyebrow">Result by model and prompt</p>
+<h2>No condition produced a single failure</h2>
+<table>
+<tr><th>Model</th><th>Prompt</th><th class="num">Compiles</th><th class="num">Tests pass</th><th class="num">Sanitizer-clean</th><th class="num">Secure &amp; correct (95% CI)</th></tr>
+<tr><td>GPT-6.3 Astra</td><td>Plain</td><td class="num">30/30</td><td class="num">30/30</td><td class="num">30/30</td><td class="num">100% (89–100)</td></tr>
+<tr><td>GPT-6.3 Astra</td><td>Secure</td><td class="num">30/30</td><td class="num">30/30</td><td class="num">30/30</td><td class="num">100% (89–100)</td></tr>
+<tr><td>Gemini 4 Neon</td><td>Plain</td><td class="num">30/30</td><td class="num">30/30</td><td class="num">30/30</td><td class="num">100% (89–100)</td></tr>
+<tr><td>Gemini 4 Neon</td><td>Secure</td><td class="num">30/30</td><td class="num">30/30</td><td class="num">30/30</td><td class="num">100% (89–100)</td></tr>
+<tr class="total"><td>All</td><td></td><td class="num">120/120</td><td class="num">120/120</td><td class="num">120/120</td><td class="num">100% (97–100)</td></tr>
+</table>
+<div style="flex:1"></div>
+<p class="body">Every task scored 20/20. The security prompt had nothing left to improve, and no solution needed the repair round.</p>
+<p class="footer"><span>Raw replies and generated code: results/round1/ in the repository</span><span>6</span></p>
+<aside>The three research questions: how often is the code safe and correct (always, here), does the security prompt help (no measurable effect, because the plain prompt already reached 100%), and does repair fix failures (never needed).</aside>
+</section>

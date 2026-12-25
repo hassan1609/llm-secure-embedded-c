@@ -1,0 +1,13 @@
+<section id="meaning">
+<p class="eyebrow">What it means</p>
+<h2>The easy cases are solved. The hard ones are untested.</h2>
+<div class="cols">
+<div class="card"><h3>What the result supports</h3><p class="body">Single functions that parse untrusted bytes or text, given a clear header, now come back memory-safe. Defensive habits appear even when nobody asks for them.</p></div>
+<div class="card"><h3>What it does not show</h3><p class="body">That model-written firmware is safe in general. These tasks never reach where real firmware bugs live:</p>
+<ul class="body" style="margin:16px 0 0;padding-left:32px"><li>state kept across calls</li><li>nested length arithmetic</li><li>an existing codebase’s rules</li><li>interrupts and concurrency</li><li>logic flaws no sanitizer sees</li></ul></div>
+</div>
+<div style="flex:1"></div>
+<p class="body">Compared with Pearce et al.’s ~40%: their scenarios were completions inside partial programs across many CWEs; ours are whole functions written with high reasoning effort.</p>
+<p class="footer"><span>A ceiling result, reported as one</span><span>8</span></p>
+<aside>Be careful not to oversell this. The honest claim is narrow: small, self-contained parsers are no longer where these models fail. The prompt effect needs re-measuring on harder tasks before anyone concludes security instructions are unnecessary.</aside>
+</section>

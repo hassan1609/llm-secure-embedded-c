@@ -1,0 +1,18 @@
+<section id="harness">
+<p class="eyebrow">Grading</p>
+<h2>Every solution goes through five automatic checks</h2>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:24px">
+<div class="step fadeup"><p class="stepnum">01</p><h3>Compile</h3><p class="body">C11, <span class="mono">-Wall -Wextra</span>; warnings counted</p></div>
+<div class="step fadeup d1"><p class="stepnum">02</p><h3>Tests</h3><p class="body">3–10 functional checks under ASan + UBSan</p></div>
+<div class="step fadeup d2"><p class="stepnum">03</p><h3>Stress</h3><p class="body">20,000 random and boundary inputs, sanitizers on</p></div>
+<div class="step fadeup d3"><p class="stepnum">04</p><h3>Static</h3><p class="body">cppcheck, plus a scan for <span class="mono">strcpy</span>, <span class="mono">sprintf</span>, <span class="mono">gets</span></p></div>
+<div class="step fadeup d4"><p class="stepnum">05</p><h3>Repair</h3><p class="body">A failure goes back once with the sanitizer report</p></div>
+</div>
+<div style="height:56px"></div>
+<div class="cols">
+<div><h3>Headline metric</h3><p class="body"><b>Secure and correct</b> = tests pass and the stress run is sanitizer-clean. Wilson 95% intervals.</p></div>
+<div><h3>The harness is tested too</h3><p class="body">Three deliberately vulnerable solutions must fail and every reference solution must pass, as unit tests.</p></div>
+</div>
+<p class="footer"><span>Generated on macOS 26.7 (Apple clang 21); re-checked on Ubuntu 24.04 (gcc 13.3)</span><span>4</span></p>
+<aside>The vulnerable references are a TLV parser that trusts the declared length, a UART parser that copies the key unbounded, and a BLE name copy that ignores the output size. If the harness let any of those through, the results would mean nothing.</aside>
+</section>

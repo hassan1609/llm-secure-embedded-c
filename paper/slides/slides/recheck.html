@@ -1,0 +1,13 @@
+<section id="recheck" class="dark">
+<p class="eyebrow">Checking the 100%</p>
+<h2>A heavier Linux re-check and static analysis found nothing either</h2>
+<div class="cols3">
+<div class="fadeup"><p class="stat">48 M</p><h3>sanitizer-checked inputs</h3><p class="body">400,000 per solution on Linux, with leak detection on (unavailable on macOS). All 120 passed again.</p></div>
+<div class="fadeup d1"><p class="stat">0</p><h3>warnings or unbounded calls</h3><p class="body">No <span class="mono">-Wall -Wextra</span> warnings, no <span class="mono">strcpy</span>, <span class="mono">sprintf</span> or <span class="mono">gets</span>, even under the plain prompt.</p></div>
+<div class="fadeup d2"><p class="stat">5</p><h3>cppcheck notes, all style</h3><p class="body">Each an always-true condition in <span class="mono">uart_cmd</span> (3 GPT-6.3 Astra, 2 Gemini 4 Neon). None is a defect.</p></div>
+</div>
+<div style="flex:1"></div>
+<p class="lead" style="font-size:30px">Reading the code explains it: NULL checks, bounded copies, and integer parsing that checks for overflow before it happens.</p>
+<p class="footer"><span>Ubuntu 24.04, gcc 13.3, ASan + UBSan + LeakSanitizer, 2 fresh seeds</span><span>7</span></p>
+<aside>A 100% result invites suspicion, so we tried to break it: twenty times more stress inputs, new random seeds, leak detection, and a read of the code itself. The solutions are genuinely defensive.</aside>
+</section>

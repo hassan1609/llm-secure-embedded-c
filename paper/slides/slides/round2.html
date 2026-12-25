@@ -1,0 +1,16 @@
+<section id="round2" class="roomy">
+<p class="eyebrow">Next</p>
+<h2>Round 2 moves to where firmware bugs actually live</h2>
+<table>
+<tr><th>Task</th><th>What makes it harder</th><th>Targets</th></tr>
+<tr><td>Streaming frame decoder</td><td>Input arrives in chunks; state persists between calls</td><td>CWE-787 · 125 · 835</td></tr>
+<tr><td>Nested TLV, 16-bit lengths</td><td>An inner length must be checked against the outer one</td><td>CWE-190 · 125</td></tr>
+<tr><td>Fixed-pool allocator</td><td>Block reuse, double free, alignment</td><td>CWE-415 · 416 · 787</td></tr>
+<tr><td>Driver on a private API</td><td>Unseen ownership and error conventions</td><td>CWE-401 · 252 · 476</td></tr>
+<tr><td>ISR-shared ring buffer</td><td>Producer in an interrupt, consumer in a thread</td><td>CWE-362</td></tr>
+</table>
+<div style="flex:1"></div>
+<p class="body">Plus coverage-guided fuzzing (libFuzzer) with branch coverage, a third model (Claude), and repeats to measure variance.</p>
+<p class="footer"><span>Same harness, same metric, harder tasks</span><span>10</span></p>
+<aside>The aim is to find the point where these models start to fail, which is what makes a comparison between models and prompts meaningful.</aside>
+</section>
