@@ -2,8 +2,8 @@
 # provider: claude_cli | codex_cli | gemini_cli | openai | anthropic | gemini | openrouter | mock
 models:
   claude:  {provider: claude_cli, model: default}
-  codex:   {provider: codex_cli,  model: default}
-  gemini:  {provider: antigravity_cli, model: default}   # Gemini via Antigravity (agy); gemini_cli also works
+  codex:   {provider: codex_cli,  model: gpt-6.3-astra, reasoning_effort: high}   # ChatGPT plan via Codex CLI
+  gemini:  {provider: antigravity_cli, model: gemini-4-neon-high}   # Gemini 4 Neon, high thinking, via Antigravity
 
 run:
   samples: 5            # independent generations per (task, model, prompt)

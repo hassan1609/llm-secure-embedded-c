@@ -85,7 +85,7 @@ def main() -> None:
                         msg = user if attempt == 0 else (
                             f"{user}\n\nYour previous code:\n```c\n{history[-1][0]}```\n\n" + repair_tpl.format(report=report_for_repair(history[-1][1])))
                         res = complete(provider=m["provider"], model=m["model"], system=system, user=msg,
-                                       max_tokens=cfg["run"]["max_tokens"])
+                                       max_tokens=cfg["run"]["max_tokens"], reasoning_effort=m.get("reasoning_effort"))
                         (d / f"llm_{attempt}.json").write_text(json.dumps(res.to_dict(), indent=1))
                         code = extract_c(res.text)
                         (d / f"attempt{attempt}.c").write_text(code)
