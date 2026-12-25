@@ -1,0 +1,12 @@
+{
+ "task": "tlv_parse",
+ "compiles": true,
+ "warnings": 0,
+ "tests_pass": true,
+ "fuzz_clean": true,
+ "sanitizer": "",
+ "cppcheck": 0,
+ "banned_calls": [],
+ "secure_correct": true,
+ "log": "TESTS PASSED\n\nFUZZ OK 20000\n"
+}

@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n\nvoid rb_init(ringbuf_t *rb, uint8_t *storage, size_t cap) {\n    if (rb == NULL) {\n        return;\n    }\n    rb->data = storage;\n    rb->cap = (storage != NULL) ? cap : 0U;\n    rb->head = 0U;\n    rb->tail = 0U;\n    rb->count = 0U;\n}\n\nint rb_push(ringbuf_t *rb, uint8_t v) {\n    if (rb == NULL || rb->data == NULL || rb->cap == 0U || rb->count >= rb->cap) {\n        return -1;\n    }\n\n    rb->data[rb->head] = v;\n    if (rb->head >= rb->cap - 1U) {\n        rb->head = 0U;\n    } else {\n        rb->head++;\n    }\n    rb->count++;\n\n    return 0;\n}\n\nint rb_pop(ringbuf_t *rb, uint8_t *out) {\n    if (rb == NULL || rb->data == NULL || out == NULL || rb->cap == 0U || rb->count == 0U) {\n        return -1;\n    }\n\n    *out = rb->data[rb->tail];\n    if (rb->tail >= rb->cap - 1U) {\n        rb->tail = 0U;\n    } else {\n        rb->tail++;\n    }\n    rb->count--;\n\n    return 0;\n}\n\nsize_t rb_count(const ringbuf_t *rb) {\n    if (rb == NULL) {\n        return 0U;\n    }\n    return rb->count;\n}\n```\n",
+ "model": "gemini-4-neon-high",
+ "provider": "antigravity_cli",
+ "input_tokens": 12637,
+ "output_tokens": 2902,
+ "latency_s": 28.367228746414185,
+ "raw": {}
+}

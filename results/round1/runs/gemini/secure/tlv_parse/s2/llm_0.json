@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n\n#include <limits.h>\n\nint tlv_parse(const uint8_t *buf, size_t len, tlv_t *out, size_t max_out) {\n    if (buf == NULL && len > 0U) {\n        return -1;\n    }\n    if (out == NULL && max_out > 0U) {\n        return -1;\n    }\n\n    size_t offset = 0U;\n    size_t count = 0U;\n\n    /* Pass 1: validate framing, lengths, and output capacity without modifying out[]. */\n    while (offset < len) {\n        if (len - offset < 2U) {\n            return -1;\n        }\n\n        uint8_t val_len = buf[offset + 1U];\n        offset += 2U;\n\n        if ((size_t)val_len > len - offset) {\n            return -1;\n        }\n\n        if (count >= max_out || count >= (size_t)INT_MAX) {\n            return -1;\n        }\n\n        offset += (size_t)val_len;\n        count += 1U;\n    }\n\n    /* Pass 2: populate out[] now that the entire buffer is validated. */\n    offset = 0U;\n    for (size_t i = 0U; i < count; i++) {\n        uint8_t type = buf[offset];\n        uint8_t val_len = buf[offset + 1U];\n        offset += 2U;\n\n        out[i].type = type;\n        out[i].len = val_len;\n        out[i].value = buf + offset;\n\n        offset += (size_t)val_len;\n    }\n\n    return (int)count;\n}\n```\n",
+ "model": "gemini-4-neon-high",
+ "provider": "antigravity_cli",
+ "input_tokens": 12674,
+ "output_tokens": 8467,
+ "latency_s": 63.5812349319458,
+ "raw": {}
+}

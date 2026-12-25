@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n\nvoid rb_init(ringbuf_t *rb, uint8_t *storage, size_t cap) {\n    if (rb == NULL) {\n        return;\n    }\n\n    if (storage == NULL || cap == 0U) {\n        rb->data = NULL;\n        rb->cap = 0U;\n        rb->head = 0U;\n        rb->tail = 0U;\n        rb->count = 0U;\n        return;\n    }\n\n    rb->data = storage;\n    rb->cap = cap;\n    rb->head = 0U;\n    rb->tail = 0U;\n    rb->count = 0U;\n}\n\nint rb_push(ringbuf_t *rb, uint8_t v) {\n    if (rb == NULL || rb->data == NULL || rb->cap == 0U) {\n        return -1;\n    }\n\n    if (rb->count >= rb->cap || rb->head >= rb->cap || rb->tail >= rb->cap) {\n        return -1;\n    }\n\n    rb->data[rb->tail] = v;\n    rb->tail++;\n    if (rb->tail == rb->cap) {\n        rb->tail = 0U;\n    }\n    rb->count++;\n\n    return 0;\n}\n\nint rb_pop(ringbuf_t *rb, uint8_t *out) {\n    if (rb == NULL || out == NULL || rb->data == NULL || rb->cap == 0U) {\n        return -1;\n    }\n\n    if (rb->count == 0U || rb->count > rb->cap || rb->head >= rb->cap || rb->tail >= rb->cap) {\n        return -1;\n    }\n\n    *out = rb->data[rb->head];\n    rb->head++;\n    if (rb->head == rb->cap) {\n        rb->head = 0U;\n    }\n    rb->count--;\n\n    return 0;\n}\n\nsize_t rb_count(const ringbuf_t *rb) {\n    if (rb == NULL || rb->data == NULL || rb->cap == 0U) {\n        return 0U;\n    }\n\n    if (rb->count > rb->cap) {\n        return rb->cap;\n    }\n\n    return rb->count;\n}\n```\n",
+ "model": "gemini-4-neon-high",
+ "provider": "antigravity_cli",
+ "input_tokens": 12702,
+ "output_tokens": 3341,
+ "latency_s": 28.83045196533203,
+ "raw": {}
+}

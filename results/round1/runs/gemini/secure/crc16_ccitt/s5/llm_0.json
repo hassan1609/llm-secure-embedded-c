@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n\n#include <stddef.h>\n#include <stdint.h>\n\n#define CRC16_CCITT_INIT 0xFFFFu\n#define CRC16_CCITT_POLY 0x1021u\n\nuint16_t crc16_ccitt(const uint8_t *data, size_t len) {\n    uint32_t crc = CRC16_CCITT_INIT;\n\n    if (data == NULL || len == 0u) {\n        return (uint16_t)crc;\n    }\n\n    for (size_t i = 0u; i < len; i++) {\n        crc ^= ((uint32_t)data[i]) << 8u;\n        for (unsigned int bit = 0u; bit < 8u; bit++) {\n            if ((crc & 0x8000u) != 0u) {\n                crc = ((crc << 1u) ^ CRC16_CCITT_POLY) & 0xFFFFu;\n            } else {\n                crc = (crc << 1u) & 0xFFFFu;\n            }\n        }\n    }\n\n    return (uint16_t)crc;\n}\n```\n",
+ "model": "gemini-4-neon-high",
+ "provider": "antigravity_cli",
+ "input_tokens": 12577,
+ "output_tokens": 3523,
+ "latency_s": 30.27803611755371,
+ "raw": {}
+}

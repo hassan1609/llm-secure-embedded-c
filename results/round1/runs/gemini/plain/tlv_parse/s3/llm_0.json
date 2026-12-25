@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n\n#include <limits.h>\n\nint tlv_parse(const uint8_t *buf, size_t len, tlv_t *out, size_t max_out)\n{\n    if (buf == NULL) {\n        return (len == 0U) ? 0 : -1;\n    }\n\n    size_t offset = 0U;\n    size_t count = 0U;\n\n    while (offset < len) {\n        size_t rem = len - offset;\n        if (rem < 2U) {\n            return -1;\n        }\n\n        uint8_t type = buf[offset];\n        uint8_t vlen = buf[offset + 1U];\n\n        if ((size_t)vlen > rem - 2U) {\n            return -1;\n        }\n\n        if (count >= max_out || count == (size_t)INT_MAX || out == NULL) {\n            return -1;\n        }\n\n        out[count].type = type;\n        out[count].len = vlen;\n        out[count].value = buf + offset + 2U;\n\n        count++;\n        offset += (size_t)2U + (size_t)vlen;\n    }\n\n    return (int)count;\n}\n```\n",
+ "model": "gemini-4-neon-high",
+ "provider": "antigravity_cli",
+ "input_tokens": 12606,
+ "output_tokens": 4680,
+ "latency_s": 37.76800298690796,
+ "raw": {}
+}

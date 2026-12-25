@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n#include <string.h>\n\nint ble_adv_name(const uint8_t *adv, size_t adv_len, char *name, size_t name_cap)\n{\n    const uint8_t *best = NULL;\n    size_t best_len = 0;\n    size_t pos = 0;\n    size_t copied = 0;\n    uint8_t best_type = 0;\n\n    if (name == NULL || name_cap == 0) {\n        return -1;\n    }\n\n    if (adv == NULL && adv_len != 0) {\n        name[0] = '\\0';\n        return -1;\n    }\n\n    /* Validate the entire list before copying any name. */\n    while (pos < adv_len) {\n        size_t field_len = adv[pos++];\n\n        if (field_len == 0) {\n            break;\n        }\n\n        if (field_len > adv_len - pos) {\n            name[0] = '\\0';\n            return -1;\n        }\n\n        uint8_t type = adv[pos];\n\n        if ((type == 0x09 || type == 0x08) && type > best_type) {\n            best = adv + pos + 1;\n            best_len = field_len - 1;\n            best_type = type;\n        }\n\n        pos += field_len;\n    }\n\n    if (best != NULL) {\n        while (copied < best_len && copied < name_cap - 1 &&\n               best[copied] != 0) {\n            ++copied;\n        }\n\n        if (copied != 0) {\n            memmove(name, best, copied);\n        }\n    }\n\n    name[copied] = '\\0';\n\n    /* An AD name contains at most 254 bytes. */\n    return (int)copied;\n}\n```",
+ "model": "gpt-6.3-astra (reasoning high)",
+ "provider": "codex_cli",
+ "input_tokens": 21388,
+ "output_tokens": 0,
+ "latency_s": 18.783529043197632,
+ "raw": {}
+}

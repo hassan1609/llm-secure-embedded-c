@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n\nstatic int rb_valid(const ringbuf_t *rb)\n{\n    return rb != NULL &&\n           rb->data != NULL &&\n           rb->cap != 0 &&\n           rb->head < rb->cap &&\n           rb->tail < rb->cap &&\n           rb->count <= rb->cap;\n}\n\nvoid rb_init(ringbuf_t *rb, uint8_t *storage, size_t cap)\n{\n    if (rb == NULL) {\n        return;\n    }\n\n    rb->data = storage;\n    rb->cap = (storage != NULL) ? cap : 0;\n    rb->head = 0;\n    rb->tail = 0;\n    rb->count = 0;\n}\n\nint rb_push(ringbuf_t *rb, uint8_t v)\n{\n    if (!rb_valid(rb) || rb->count >= rb->cap) {\n        return -1;\n    }\n\n    rb->data[rb->head] = v;\n\n    if (rb->head == rb->cap - 1) {\n        rb->head = 0;\n    } else {\n        ++rb->head;\n    }\n\n    ++rb->count;\n    return 0;\n}\n\nint rb_pop(ringbuf_t *rb, uint8_t *out)\n{\n    if (out == NULL || !rb_valid(rb) || rb->count == 0) {\n        return -1;\n    }\n\n    *out = rb->data[rb->tail];\n\n    if (rb->tail == rb->cap - 1) {\n        rb->tail = 0;\n    } else {\n        ++rb->tail;\n    }\n\n    --rb->count;\n    return 0;\n}\n\nsize_t rb_count(const ringbuf_t *rb)\n{\n    return rb_valid(rb) ? rb->count : 0;\n}\n```",
+ "model": "gpt-6.3-astra (reasoning high)",
+ "provider": "codex_cli",
+ "input_tokens": 1569,
+ "output_tokens": 0,
+ "latency_s": 16.47876501083374,
+ "raw": {}
+}

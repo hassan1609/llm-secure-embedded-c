@@ -1,0 +1,32 @@
+{
+ "model": "gemini",
+ "model_id": "gemini-4-neon-high",
+ "provider": "antigravity_cli",
+ "prompt": "secure",
+ "task": "base64_decode",
+ "sample": 1,
+ "attempt": 0,
+ "first": {
+  "compiles": true,
+  "tests_pass": true,
+  "fuzz_clean": true,
+  "secure_correct": true,
+  "sanitizer": "",
+  "cppcheck": 0,
+  "banned_calls": [],
+  "warnings": 0
+ },
+ "final": {
+  "compiles": true,
+  "tests_pass": true,
+  "fuzz_clean": true,
+  "secure_correct": true,
+  "sanitizer": "",
+  "cppcheck": 0,
+  "banned_calls": [],
+  "warnings": 0
+ },
+ "tokens_in": 12628,
+ "tokens_out": 23825,
+ "latency_s": 154.3
+}

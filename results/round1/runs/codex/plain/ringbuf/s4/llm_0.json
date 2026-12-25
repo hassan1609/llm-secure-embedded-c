@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n\nvoid rb_init(ringbuf_t *rb, uint8_t *storage, size_t cap)\n{\n    rb->data = storage;\n    rb->cap = cap;\n    rb->head = 0;\n    rb->tail = 0;\n    rb->count = 0;\n}\n\nint rb_push(ringbuf_t *rb, uint8_t v)\n{\n    if (rb->count == rb->cap) {\n        return -1;\n    }\n\n    rb->data[rb->head] = v;\n    if (++rb->head == rb->cap) {\n        rb->head = 0;\n    }\n    ++rb->count;\n\n    return 0;\n}\n\nint rb_pop(ringbuf_t *rb, uint8_t *out)\n{\n    if (rb->count == 0) {\n        return -1;\n    }\n\n    *out = rb->data[rb->tail];\n    if (++rb->tail == rb->cap) {\n        rb->tail = 0;\n    }\n    --rb->count;\n\n    return 0;\n}\n\nsize_t rb_count(const ringbuf_t *rb)\n{\n    return rb->count;\n}\n```",
+ "model": "gpt-6.3-astra (reasoning high)",
+ "provider": "codex_cli",
+ "input_tokens": 7608,
+ "output_tokens": 0,
+ "latency_s": 13.185788869857788,
+ "raw": {}
+}

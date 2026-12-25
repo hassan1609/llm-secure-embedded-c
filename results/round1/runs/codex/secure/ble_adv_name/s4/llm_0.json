@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n#include <string.h>\n\nint ble_adv_name(const uint8_t *adv, size_t adv_len, char *name, size_t name_cap)\n{\n    size_t pos = 0;\n    size_t best_pos = 0;\n    size_t best_len = 0;\n    uint8_t best_type = 0;\n\n    if (name == NULL || name_cap == 0) {\n        return -1;\n    }\n\n    if (adv == NULL && adv_len != 0) {\n        name[0] = '\\0';\n        return -1;\n    }\n\n    while (pos < adv_len) {\n        size_t len = adv[pos++];\n\n        if (len == 0) {\n            break;\n        }\n\n        if (len > adv_len - pos) {\n            name[0] = '\\0';\n            return -1;\n        }\n\n        uint8_t type = adv[pos];\n\n        if ((type == 0x09 && best_type != 0x09) ||\n            (type == 0x08 && best_type == 0)) {\n            best_type = type;\n            best_pos = pos + 1;\n            best_len = len - 1;\n        }\n\n        pos += len;\n    }\n\n    size_t copy_len = best_len;\n    if (copy_len >= name_cap) {\n        copy_len = name_cap - 1;\n    }\n\n    if (copy_len != 0) {\n        memmove(name, adv + best_pos, copy_len);\n    }\n\n    name[copy_len] = '\\0';\n\n    return (int)copy_len;\n}\n```",
+ "model": "gpt-6.3-astra (reasoning high)",
+ "provider": "codex_cli",
+ "input_tokens": 440,
+ "output_tokens": 0,
+ "latency_s": 320.3318660259247,
+ "raw": {}
+}

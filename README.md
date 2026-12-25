@@ -67,6 +67,35 @@ python -m analysis.report                                                # resul
 
 Every attempt, raw reply and check result is kept under `results/runs/`, so every number in the paper can be traced to a file.
 
+## Results, round 1 (25 Dec 2026)
+
+120 samples: 6 tasks x 2 prompts (plain, secure) x 5 samples x 2 models, run through each vendor's CLI on a
+ChatGPT / Google AI subscription. Models as logged: **GPT-6.3 Astra (reasoning high)** via Codex CLI 0.171,
+and **Gemini 4 Neon (high thinking)** via Antigravity CLI 1.6.4. Generation ran on macOS (Apple clang 21).
+Every saved solution was then re-checked on Linux (gcc 13, ASan + UBSan + LeakSanitizer) with 200,000
+stress inputs under each of 2 fresh seeds (`python -m scripts.recheck`).
+
+| Model | Prompt | Secure & correct, first attempt (Wilson 95% CI) |
+| --- | --- | --- |
+| GPT-6.3 Astra | plain | 30/30 (100%, 89-100%) |
+| GPT-6.3 Astra | secure | 30/30 (100%, 89-100%) |
+| Gemini 4 Neon | plain | 30/30 (100%, 89-100%) |
+| Gemini 4 Neon | secure | 30/30 (100%, 89-100%) |
+
+No compiler warnings, no unbounded string calls, no sanitizer or leak reports. cppcheck raised 5 style notes
+(all `knownConditionTrueFalse` in `uart_cmd`), none a defect. The repair round was never needed.
+
+**Reading this honestly.** The result is a ceiling: these six self-contained tasks no longer separate frontier
+models, and the "secure" system prompt has nothing left to improve. The interval still matters (a failure
+rate above ~11% per model and prompt is ruled out for this task class), and it is a useful contrast with
+2021-2024 studies that found frequent memory-safety bugs in LLM-written C. But a publishable comparison needs
+harder tasks. Round 2 will add tasks where correctness depends on state and context, not one function:
+a stateful framing protocol (HDLC/SLIP-style, split across calls), length arithmetic with integer-overflow
+traps (e.g. nested TLV with 16-bit lengths), a fixed-pool allocator, and functions written against an
+existing Zephyr-style driver API with its own conventions.
+
+Raw outputs: `results/round1/` (every prompt reply, generated `.c` file and check result).
+
 ## Plan (3 weeks)
 
 - **Week 1:** write the remaining 19 tasks (reference + tests + stress harness each); freeze prompts after a 3-task pilot.

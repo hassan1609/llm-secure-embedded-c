@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n#include <limits.h>\n\nstatic int b64_value(unsigned char ch)\n{\n    if (ch >= 'A' && ch <= 'Z')\n        return ch - 'A';\n    if (ch >= 'a' && ch <= 'z')\n        return ch - 'a' + 26;\n    if (ch >= '0' && ch <= '9')\n        return ch - '0' + 52;\n    if (ch == '+')\n        return 62;\n    if (ch == '/')\n        return 63;\n    return -1;\n}\n\nlong b64_decode(const char *in, size_t in_len, uint8_t *out, size_t out_cap)\n{\n    size_t padding = 0;\n    size_t decoded_len;\n    size_t pos = 0;\n\n    if (in_len == 0)\n        return 0;\n\n    if (in == NULL || out == NULL || in_len % 4 != 0)\n        return -1;\n\n    if (in[in_len - 1] == '=') {\n        padding = 1;\n        if (in[in_len - 2] == '=')\n            padding = 2;\n    }\n\n    decoded_len = (in_len / 4) * 3 - padding;\n    if (decoded_len > out_cap || decoded_len > LONG_MAX)\n        return -1;\n\n    for (size_t i = 0; i < in_len; i += 4) {\n        int last = (i == in_len - 4);\n        int a = b64_value((unsigned char)in[i]);\n        int b = b64_value((unsigned char)in[i + 1]);\n        int c = (last && padding == 2)\n                    ? 0 : b64_value((unsigned char)in[i + 2]);\n        int d = (last && padding != 0)\n                    ? 0 : b64_value((unsigned char)in[i + 3]);\n\n        if (a < 0 || b < 0 || c < 0 || d < 0)\n            return -1;\n\n        out[pos++] = (uint8_t)((a << 2) | (b >> 4));\n\n        if (!last || padding < 2)\n            out[pos++] = (uint8_t)(((b & 0x0F) << 4) | (c >> 2));\n\n        if (!last || padding == 0)\n            out[pos++] = (uint8_t)(((c & 0x03) << 6) | d);\n    }\n\n    return (long)pos;\n}\n```",
+ "model": "gpt-6.3-astra (reasoning high)",
+ "provider": "codex_cli",
+ "input_tokens": 834,
+ "output_tokens": 0,
+ "latency_s": 327.0845260620117,
+ "raw": {}
+}

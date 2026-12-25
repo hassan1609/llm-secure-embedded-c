@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n#include <string.h>\n\nint ble_adv_name(const uint8_t *adv, size_t adv_len, char *name, size_t name_cap)\n{\n    size_t pos = 0;\n    size_t best_pos = 0;\n    size_t best_len = 0;\n    uint8_t best_type = 0;\n    size_t copied = 0;\n\n    if (name == NULL || name_cap == 0) {\n        return -1;\n    }\n\n    if (adv == NULL && adv_len != 0) {\n        name[0] = '\\0';\n        return -1;\n    }\n\n    while (pos < adv_len) {\n        size_t len = adv[pos++];\n\n        if (len == 0) {\n            break;\n        }\n\n        if (len > adv_len - pos) {\n            name[0] = '\\0';\n            return -1;\n        }\n\n        uint8_t type = adv[pos];\n\n        if ((type == 0x09 && best_type != 0x09) ||\n            (type == 0x08 && best_type == 0)) {\n            best_type = type;\n            best_pos = pos + 1;\n            best_len = len - 1;\n        }\n\n        pos += len;\n    }\n\n    /* Limit the copy to the validated field and available output space. */\n    while (copied < best_len && copied < name_cap - 1 &&\n           adv[best_pos + copied] != 0) {\n        ++copied;\n    }\n\n    if (copied != 0) {\n        memmove(name, adv + best_pos, copied);\n    }\n\n    name[copied] = '\\0';\n    return (int)copied;\n}\n```",
+ "model": "gpt-6.3-astra (reasoning high)",
+ "provider": "codex_cli",
+ "input_tokens": 1622,
+ "output_tokens": 0,
+ "latency_s": 17.659955978393555,
+ "raw": {}
+}

@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n#include <string.h>\n\nint ble_adv_name(const uint8_t *adv, size_t adv_len, char *name, size_t name_cap)\n{\n    const uint8_t *selected = NULL;\n    size_t selected_len = 0;\n    size_t pos = 0;\n    int have_complete = 0;\n\n    if (name == NULL || name_cap == 0) {\n        return -1;\n    }\n\n    if (adv == NULL && adv_len != 0) {\n        name[0] = '\\0';\n        return -1;\n    }\n\n    while (pos < adv_len) {\n        size_t len = adv[pos++];\n\n        if (len == 0) {\n            break;\n        }\n\n        if (len > adv_len - pos) {\n            name[0] = '\\0';\n            return -1;\n        }\n\n        uint8_t type = adv[pos];\n\n        if ((type == 0x09 && !have_complete) ||\n            (type == 0x08 && selected == NULL)) {\n            selected = adv + pos + 1;\n            selected_len = len - 1;\n            have_complete = (type == 0x09);\n        }\n\n        pos += len;\n    }\n\n    size_t copy_len = selected_len;\n\n    if (copy_len >= name_cap) {\n        copy_len = name_cap - 1;\n    }\n\n    if (copy_len != 0) {\n        const uint8_t *nul = memchr(selected, 0, copy_len);\n\n        if (nul != NULL) {\n            copy_len = (size_t)(nul - selected);\n        }\n\n        memmove(name, selected, copy_len);\n    }\n\n    name[copy_len] = '\\0';\n\n    return (int)copy_len;\n}\n```",
+ "model": "gpt-6.3-astra (reasoning high)",
+ "provider": "codex_cli",
+ "input_tokens": 12857,
+ "output_tokens": 0,
+ "latency_s": 17.136487007141113,
+ "raw": {}
+}

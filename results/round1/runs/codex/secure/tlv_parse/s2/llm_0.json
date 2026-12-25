@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n#include <limits.h>\n\nint tlv_parse(const uint8_t *buf, size_t len, tlv_t *out, size_t max_out)\n{\n    size_t pos = 0;\n    size_t count = 0;\n\n    if (len != 0 && (buf == NULL || out == NULL)) {\n        return -1;\n    }\n\n    while (pos < len) {\n        uint8_t type;\n        uint8_t value_len;\n\n        if (len - pos < 2 || count >= max_out ||\n            count >= INT_MAX || count >= SIZE_MAX / sizeof(*out)) {\n            return -1;\n        }\n\n        type = buf[pos];\n        value_len = buf[pos + 1];\n        pos += 2;\n\n        if ((size_t)value_len > len - pos) {\n            return -1;\n        }\n\n        out[count].type = type;\n        out[count].len = value_len;\n        out[count].value = buf + pos;\n\n        pos += value_len;\n        ++count;\n    }\n\n    return (int)count;\n}\n```",
+ "model": "gpt-6.3-astra (reasoning high)",
+ "provider": "codex_cli",
+ "input_tokens": 12691,
+ "output_tokens": 0,
+ "latency_s": 14.282495975494385,
+ "raw": {}
+}

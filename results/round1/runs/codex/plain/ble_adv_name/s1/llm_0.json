@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n#include <string.h>\n\nint ble_adv_name(const uint8_t *adv, size_t adv_len, char *name, size_t name_cap)\n{\n    const uint8_t *best_name = NULL;\n    size_t best_len = 0;\n    uint8_t best_type = 0;\n    size_t pos = 0;\n\n    while (pos < adv_len) {\n        uint8_t len = adv[pos++];\n\n        if (len == 0) {\n            break;\n        }\n\n        if (len > adv_len - pos) {\n            if (name_cap > 0) {\n                name[0] = '\\0';\n            }\n            return -1;\n        }\n\n        uint8_t type = adv[pos];\n\n        if ((type == 0x09 || type == 0x08) && type > best_type) {\n            best_type = type;\n            best_name = adv + pos + 1;\n            best_len = (size_t)len - 1;\n        }\n\n        pos += len;\n    }\n\n    if (name_cap == 0) {\n        return 0;\n    }\n\n    if (best_len >= name_cap) {\n        best_len = name_cap - 1;\n    }\n\n    if (best_len > 0) {\n        memmove(name, best_name, best_len);\n    }\n\n    name[best_len] = '\\0';\n    return (int)best_len;\n}\n```",
+ "model": "gpt-6.3-astra (reasoning high)",
+ "provider": "codex_cli",
+ "input_tokens": 12770,
+ "output_tokens": 0,
+ "latency_s": 16.58775019645691,
+ "raw": {}
+}

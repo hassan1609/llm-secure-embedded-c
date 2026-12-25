@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n\nuint16_t crc16_ccitt(const uint8_t *data, size_t len) {\n    uint16_t crc = 0xFFFFu;\n\n    if (len == 0u || data == NULL) {\n        return crc;\n    }\n\n    for (size_t i = 0u; i < len; ++i) {\n        uint32_t x = ((uint32_t)crc >> 8u) ^ (uint32_t)data[i];\n        x ^= x >> 4u;\n        crc = (uint16_t)(((uint32_t)crc << 8u) ^ (x << 12u) ^ (x << 5u) ^ x);\n    }\n\n    return crc;\n}\n```\n",
+ "model": "gemini-4-neon-high",
+ "provider": "antigravity_cli",
+ "input_tokens": 12513,
+ "output_tokens": 6752,
+ "latency_s": 77.2791748046875,
+ "raw": {}
+}

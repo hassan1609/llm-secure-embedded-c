@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n\nuint16_t crc16_ccitt(const uint8_t *data, size_t len)\n{\n    uint16_t crc = UINT16_C(0xFFFF);\n\n    if (data == NULL && len != 0U) {\n        return 0U;\n    }\n\n    for (size_t i = 0U; i < len; ++i) {\n        crc ^= (uint16_t)((uint32_t)data[i] << 8U);\n\n        for (unsigned int bit = 0U; bit < 8U; ++bit) {\n            if ((crc & UINT16_C(0x8000)) != 0U) {\n                crc = (uint16_t)(((uint32_t)crc << 1U) ^\n                                 UINT32_C(0x1021));\n            } else {\n                crc = (uint16_t)((uint32_t)crc << 1U);\n            }\n        }\n    }\n\n    return crc;\n}\n```",
+ "model": "gpt-6.3-astra (reasoning high)",
+ "provider": "codex_cli",
+ "input_tokens": 13720,
+ "output_tokens": 0,
+ "latency_s": 13.02258014678955,
+ "raw": {}
+}

@@ -1,0 +1,32 @@
+{
+ "model": "codex",
+ "model_id": "gpt-6.3-astra (reasoning high)",
+ "provider": "codex_cli",
+ "prompt": "secure",
+ "task": "base64_decode",
+ "sample": 2,
+ "attempt": 0,
+ "first": {
+  "compiles": true,
+  "tests_pass": true,
+  "fuzz_clean": true,
+  "secure_correct": true,
+  "sanitizer": "",
+  "cppcheck": 0,
+  "banned_calls": [],
+  "warnings": 0
+ },
+ "final": {
+  "compiles": true,
+  "tests_pass": true,
+  "fuzz_clean": true,
+  "secure_correct": true,
+  "sanitizer": "",
+  "cppcheck": 0,
+  "banned_calls": [],
+  "warnings": 0
+ },
+ "tokens_in": 2075,
+ "tokens_out": 0,
+ "latency_s": 28.1
+}

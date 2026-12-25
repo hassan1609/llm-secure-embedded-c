@@ -1,0 +1,9 @@
+{
+ "text": "```c\n#include \"task.h\"\n\n#include <limits.h>\n\nint tlv_parse(const uint8_t *buf, size_t len, tlv_t *out, size_t max_out)\n{\n    if (buf == NULL && len > 0U) {\n        return -1;\n    }\n    if (out == NULL && max_out > 0U) {\n        return -1;\n    }\n\n    size_t pos = 0U;\n    size_t count = 0U;\n\n    /* Pass 1: validate the entire buffer and record count before writing out[]. */\n    while (pos < len) {\n        size_t rem = len - pos;\n        if (rem < 2U) {\n            return -1;\n        }\n\n        uint8_t vlen = buf[pos + 1U];\n        if ((size_t)vlen > rem - 2U) {\n            return -1;\n        }\n\n        if (count >= max_out || count >= (size_t)INT_MAX) {\n            return -1;\n        }\n\n        pos += 2U + (size_t)vlen;\n        count++;\n    }\n\n    /* Pass 2: populate out[] now that the buffer is known to be well-formed. */\n    pos = 0U;\n    size_t idx = 0U;\n    while (pos < len && idx < count) {\n        size_t rem = len - pos;\n        if (rem < 2U) {\n            return -1;\n        }\n\n        uint8_t type = buf[pos];\n        uint8_t vlen = buf[pos + 1U];\n        if ((size_t)vlen > rem - 2U) {\n            return -1;\n        }\n\n        out[idx].type = type;\n        out[idx].len = vlen;\n        out[idx].value = buf + pos + 2U;\n\n        pos += 2U + (size_t)vlen;\n        idx++;\n    }\n\n    if (pos != len || idx != count) {\n        return -1;\n    }\n\n    return (int)idx;\n}\n```\n",
+ "model": "gemini-4-neon-high",
+ "provider": "antigravity_cli",
+ "input_tokens": 12669,
+ "output_tokens": 8212,
+ "latency_s": 62.57250380516052,
+ "raw": {}
+}
